@@ -11,5 +11,6 @@
     ./owly.nix
     ./moqs.nix
     ./nowplayingd.nix
+    ./pybricks
   ];
 }

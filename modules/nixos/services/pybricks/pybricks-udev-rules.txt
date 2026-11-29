@@ -1,0 +1,12 @@
+# udev rules for LEGO hubs, for use with Pybricks.
+
+# LEGO hubs: WebUSB (DFU, NXT), WebHID (EV3) and Web Serial (Pybricks firmware).
+SUBSYSTEM=="usb|hidraw|tty", ATTRS{idVendor}=="0694", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
+
+# Chromium snap: the raw-usb interface covers usb and tty but not hidraw, so let
+# the snap use the EV3 by adding it to its device cgroup. This file must sort
+# before 70-snap.chromium.rules for the tag to be seen there.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0694", TAG+="snap_chromium_chromium"
+
+# MINDSTORMS NXT in firmware update mode (Atmel SAM-BA).
+SUBSYSTEM=="usb|tty", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="6124", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
