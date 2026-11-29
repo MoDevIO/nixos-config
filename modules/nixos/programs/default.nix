@@ -14,6 +14,7 @@
     ./opentofu.nix
     ./appimage.nix
     ./devtools.nix
+    ./wireshark.nix
   ];
 
   environment.systemPackages = with pkgs; [
