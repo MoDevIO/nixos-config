@@ -44,7 +44,6 @@
     # Screenshot
     grim
     slurp
-    tesseract
 
     wl-clipboard
   ];
