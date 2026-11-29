@@ -60,8 +60,8 @@ in
             url = "https://youtube.com";
           }
           {
-            label = "Reddit";
-            url = "https://reddit.com";
+            label = "Vocab";
+            url = "https://vocab.tilt.mn/";
           }
           {
             label = " ";
