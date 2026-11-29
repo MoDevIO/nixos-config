@@ -17,6 +17,7 @@
     "${self}/containers/paperless-ngx"
     "${self}/containers/worker-01"
     "${self}/containers/worker-02"
+    "${self}/containers/worker-03"
 
     "${self}/modules/server/networking.nix"
   ];
