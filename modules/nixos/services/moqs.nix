@@ -12,6 +12,8 @@
   sops.secrets."weather/location".owner = "mo";
   sops.secrets."gomuks".owner = "mo";
 
+  sops.secrets."academiccloud_api_key".owner = "mo";
+
   home-manager.users.mo.services.hypridle = {
     enable = true;
     settings = {
@@ -23,8 +25,12 @@
       };
       listener = [
         {
-          timeout = 300;
+          timeout = 600;
           on-timeout = "loginctl lock-session";
+        }
+        {
+          timeout = 1200;
+          on-timeout = "systemctl suspend";
         }
       ];
     };
@@ -42,6 +48,11 @@
 
     launcher = {
       searchEngine = "https://www.google.com/search?q=%s";
+    };
+
+    updates = {
+      flake = "/home/mo/nixos-config";
+      host = "t14";
     };
 
     navidrome = {
@@ -156,5 +167,17 @@
         }
       ];
     };
+
+    vocab.server = "http://worker-03";
+
+    # The launcher's assistant (Tab) and vocabulary mnemonics.
+    ai = {
+      enable = true;
+      url = "https://chat-ai.academiccloud.de/v1";
+      model = "deepseek-v4.1-flash-1017";
+      apiKeyFile = config.sops.secrets."academiccloud_api_key".path;
+      language = "German";
+    };
+
   };
 }
